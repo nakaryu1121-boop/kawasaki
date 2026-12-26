@@ -1,0 +1,48 @@
+name: 多摩川水位データ更新
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: water-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 神奈川県雨量水位情報から多摩川の水位を取得
+        run: |
+          python3 - <<'PY'
+          import re, json, urllib.request
+          url = "https://www.pref.kanagawa.jp/sys/suibou/mobile/suibou_joho/html/stage/menu/20.html"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          html = urllib.request.urlopen(req, timeout=30).read().decode("shift_jis", errors="ignore")
+          text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+          m = re.search(r"更新\s*(\d{1,2}/\d{1,2}\s+\d{1,2}:\d{2})現在", text)
+          stations = []
+          for name in ["石原(国)", "田園調布(上)(国)", "多摩川河口(国)"]:
+              mm = re.search(re.escape(name) + r".*?10分水位\s*(-?[\d.]+)m", text)
+              stations.append({"name": name.replace("(国)", ""), "level": float(mm.group(1)) if mm else None})
+          data = {"updated": m.group(1) if m else None, "stations": stations}
+          with open("water.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          print(data)
+          PY
+      - name: 変更があればコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add water.json
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "多摩川水位データ更新"
+            git push
+          fi
