@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAWASAKI AREA DEFENSE V1.0</title>
-<meta name="description" content="川崎市エリア防衛ダッシュボード。京浜東北線・東海道線・南武線・京急本線・横須賀線・東急東横線・東急田園都市線・小田急線の運行情報、神奈川県の天気概況、災害・遅延フィードを一画面で確認。">
+<title>KAWASAKI AREA DEFENSE V2.0</title>
+<meta name="description" content="川崎市エリア防衛ダッシュボード。京浜東北線・東海道線・南武線・京急本線・横須賀線・湘南新宿ライン・東急東横線・相鉄線直通・東急田園都市線・小田急線の運行情報、神奈川県の天気概況、災害・遅延フィードを一画面で確認。">
 <meta name="theme-color" content="#080808">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23E60012' stroke-width='4'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='36' font-weight='900' fill='%23E60012' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,7 +174,7 @@
       <h1>KAWASAKI <span class="sub">AREA DEFENSE</span></h1>
       <div class="sys">
         <span class="dot" aria-hidden="true"></span>
-        <span class="mono">SYSTEM_ACTIVE // STABLE_V1</span>
+        <span class="mono">SYSTEM_ACTIVE // STABLE_V2</span>
       </div>
     </div>
     <div class="clockbox">
@@ -214,9 +214,17 @@
             <span class="symbol">JO</span>
             <span class="line-text"><span class="line-name">横須賀線 ≫</span><span class="line-status" data-line-status="jo">確認中…</span></span>
           </a>
+          <a class="btn-line" data-line="js" style="--c:#e21f26" href="https://transit.yahoo.co.jp/diainfo/25/0" target="_blank" rel="noopener noreferrer">
+            <span class="symbol">JS</span>
+            <span class="line-text"><span class="line-name">湘南新宿ライン ≫</span><span class="line-status" data-line-status="js">確認中…</span></span>
+          </a>
           <a class="btn-line" data-line="ty" style="--c:#da0442" href="https://transit.yahoo.co.jp/diainfo/112/0" target="_blank" rel="noopener noreferrer">
             <span class="symbol">TY</span>
             <span class="line-text"><span class="line-name">東急東横線 ≫</span><span class="line-status" data-line-status="ty">確認中…</span></span>
+          </a>
+          <a class="btn-line" data-line="so" style="--c:#003f8e" href="https://transit.yahoo.co.jp/diainfo/125/0" target="_blank" rel="noopener noreferrer">
+            <span class="symbol">SO</span>
+            <span class="line-text"><span class="line-name">相鉄線（直通） ≫</span><span class="line-status" data-line-status="so">確認中…</span></span>
           </a>
           <a class="btn-line" data-line="dt" style="--c:#20a288" href="https://transit.yahoo.co.jp/diainfo/114/0" target="_blank" rel="noopener noreferrer">
             <span class="symbol">DT</span>
@@ -575,7 +583,7 @@ const loadTransitFeed = makeFeedLoader({
   feed: 'https://mastodon.social/@delainfo.rss',
   listId: 'transit-feed',
   statusId: 'transit-status',
-  highlightWords: ['京浜東北', '東海道', '南武', '京急', '横須賀', '東急東横', '東急田園都市', '小田急']
+  highlightWords: ['京浜東北', '東海道', '南武', '京急', '横須賀', '湘南新宿', '東急東横', '相鉄', '東急田園都市', '小田急']
 });
 
 /* ---------- 運行ステータス要約（運行状況Bot(関東) / Bluesky公開API） ----------
@@ -588,8 +596,10 @@ const TARGET_LINES = [
   { id: 'jt', label: '東海道線', names: ['東海道線', '東海道本線[東京～熱海]', '東海道本線'] },
   { id: 'jn', label: '南武線', names: ['南武線', '南武線[川崎～立川]', '南武線[浜川崎～尻手]'] },
   { id: 'kk', label: '京急本線', names: ['京急本線', '京急大師線', '京急空港線', '京急逗子線', '京急久里浜線'] },
-  { id: 'jo', label: '横須賀線', names: ['横須賀線', '湘南新宿ライン'] },
-  { id: 'ty', label: '東急東横線', names: ['東急東横線', '東急目黒線', '東急新横浜線'] },
+  { id: 'jo', label: '横須賀線', names: ['横須賀線'] },
+  { id: 'js', label: '湘南新宿ライン', names: ['湘南新宿ライン'] },
+  { id: 'ty', label: '東急東横線', names: ['東急東横線', '東急目黒線'] },
+  { id: 'so', label: '相鉄線（直通）', names: ['相鉄線', '相鉄本線', '相鉄いずみ野線', '相鉄新横浜線', '東急新横浜線'] },
   { id: 'dt', label: '東急田園都市線', names: ['東急田園都市線', '東急大井町線'] },
   { id: 'oh', label: '小田急線', names: ['小田急線', '小田急小田原線', '小田急多摩線'] }
 ];
