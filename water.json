@@ -1,17 +1,17 @@
 {
-  "updated": "12/30 22:50",
+  "updated": "12/31 05:30",
   "stations": [
     {
       "name": "石原",
-      "level": 0.36
+      "level": 0.35
     },
     {
       "name": "田園調布(上)",
-      "level": 1.75
+      "level": 1.69
     },
     {
       "name": "多摩川河口",
-      "level": 1.39
+      "level": 0.98
     }
   ]
 }
